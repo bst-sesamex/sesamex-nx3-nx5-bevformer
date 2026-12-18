@@ -1,0 +1,67 @@
+# BSTNNX 8.3.1 compile config for model/c1200/bevformer_base_head-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/bevformer_base_head-c1200/bev3d.yaml
+model_path: ./assets/bevformer_base_head/bevformer_base_head.onnx
+model_name: bevformer_base_head
+result_dir: ./output/bevformer_base_head-c1200
+device_engine: C1200
+license_free: true
+logging_level: INFO
+Quant:
+  inputs:
+  - name: inter_states_0
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_states_1
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_states_2
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_states_3
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_states_4
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_states_5
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_references_xy_0
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_references_xy_1
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_references_xy_2
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_references_xy_3
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_references_xy_4
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_references_z_0
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_references_z_1
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_references_z_2
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_references_z_3
+    data_reader_method: random_data_reader
+    non_image_input: true
+  - name: inter_references_z_4
+    data_reader_method: random_data_reader
+    non_image_input: true
+  size_limit: 5
+  accuracy_level: 2
+  quantization_method: weight_perchannel
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

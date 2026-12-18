@@ -1,0 +1,2 @@
+conversion/assets/bevformer_base_backbone/bevformer_base_backbone.onnx filter=lfs diff=lfs merge=lfs -text
+conversion/assets/bevformer_small_backbone/bevformer_small_backbone.onnx filter=lfs diff=lfs merge=lfs -text

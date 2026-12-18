@@ -1,0 +1,1982 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-bevformer
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: fundamentalvision/BEVFormer
+    url: https://github.com/fundamentalvision/BEVFormer
+    license: Apache-2.0
+  - component: Training data
+    source: nuScenes (CC BY-NC-SA 4.0)
+    url: https://www.nuscenes.org/terms-of-use
+    license: CC BY-NC-SA 4.0
+conversion_inputs:
+  included:
+  - path: conversion/assets/bevformer_base_decoder/bevformer_base_decoder.onnx
+    size: 23534293
+    sha256: 76258cdd88ff378c14deedc69b596cf9fd1cc56a1f7f9607fea85614dc811b47
+  - path: conversion/assets/bevformer_base_head/bevformer_base_head.onnx
+    size: 6840694
+    sha256: 56f2446c17e7aa2e6c5ea14cccde6839262706a0adef4889c02e737babaafcf8
+  - path: conversion/assets/bevformer_small_decoder/bevformer_small_decoder.onnx
+    size: 23534293
+    sha256: b83c1a11611f2aca25cd91b794d74ad583672aa18f0184468c5800bc4a047fe9
+  - path: conversion/assets/bevformer_small_head/bevformer_small_head.onnx
+    size: 6840694
+    sha256: e3aa4af60bab9a4604199c66621e523268260703661c145f507f500929ecf249
+  - path: conversion/assets/bevformer_base_backbone/bevformer_base_backbone.onnx
+    size: 182965609
+    sha256: edcfb3f3b199d32e8a7c228060208faa529ab203c12477e93c330cc82549d9f4
+  - path: conversion/assets/bevformer_small_backbone/bevformer_small_backbone.onnx
+    size: 174305588
+    sha256: 5520e68e1b6f7ff81a72a361a2a3309b551cfa1a2822c3867a2a1c5686e2c3dd
+  - path: conversion/assets/bevformer_tiny_backbone/bevformer_tiny_backbone.onnx
+    size: 98423438
+    sha256: d83115b4f63b64d041a34651352daf8fa2db03c409b869835fbe3483102a416c
+  - path: conversion/assets/bevformer_tiny_decoder/bevformer_tiny_decoder.onnx
+    size: 23534293
+    sha256: 1146121acb83c9e07650a5a3a217414a917f2255d69d8cc1d6f8b8b2847e0e96
+  - path: conversion/assets/bevformer_tiny_encoder_downsample/bevformer_tiny_encoder_downsample.onnx
+    size: 9452502
+    sha256: 8f8b706b5b3898889e633f126e12b5394479e752e46c1e6630f135f28f9e22ba
+  - path: conversion/assets/bevformer_tiny_encoder_preprocess/bevformer_tiny_encoder_preprocess.onnx
+    size: 21032928
+    sha256: 54c368da55a25fd75df0dca97f8b4ca3ee179ef346038e70b766dc84bac0b570
+  - path: conversion/assets/bevformer_tiny_head/bevformer_tiny_head.onnx
+    size: 6840694
+    sha256: 43e5b9e94fb6e0921ff88640256a02599668548458ea39211255927bdff7a358
+  not_included: []
+tasks:
+  bev3d:
+  - bevformer_base
+  - bevformer_small
+  - bevformer_tiny
+models:
+  bevformer_base:
+    task: bev3d
+    chips:
+      a1000:
+        parts:
+        - package: bevformer_base_backbone-a1000
+          stage: backbone
+          path: model/a1000/bevformer_base_backbone-a1000
+          config: conversion/configs/a1000/bevformer_base_backbone-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevformer_base_backbone-a1000/bev3d.md
+          model_uid: 2384424210
+          inputs:
+          - name: image
+            shape:
+            - 1
+            - 3
+            - 480
+            - 800
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 800
+            - 480
+            - 1
+          n_outputs: 4
+          size: 46698628
+          files:
+            bevformer_base_backbone.ModelGraph.bin: c5772de084ac35a96583c245b2fc4d986316ff116119f4945e61a425d26d025b
+            bevformer_base_backbone.ModelGraph.bin.txt: bd3c667d285cf6f0d487849261e8a73ca6cce72c8e12ac01073cb23a81b091e3
+            bevformer_base_backbone.meta: 0d563ab56da9b4d432f203c2e4d029431569dd11007ebee0420979d52f78cea5
+            bevformer_base_backbone.sdag.bin: eb0dd8ea4f51bb0ef7e9f233feb13b32295715d3960969a3708fa11c11f97daa
+            weights.bin: 4f15da537acec50d7e77598d3f05833a026c7e18f4f31b6bae0daee1dadc5e9c
+          board_status: supported
+        - package: bevformer_base_decoder-a1000
+          stage: decoder
+          path: model/a1000/bevformer_base_decoder-a1000
+          config: conversion/configs/a1000/bevformer_base_decoder-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevformer_base_decoder-a1000/bev3d.md
+          model_uid: 1625211582
+          inputs:
+          - name: bev_embed_after_downsample
+            shape:
+            - 1
+            - 256
+            - 128
+            - 128
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 128
+            - 128
+            - 1
+          n_outputs: 18
+          size: 18551717
+          files:
+            bevformer_base_decoder.ModelGraph.bin: b5546aec4a4a058de5e5336027d098b32d59cf77b1dd992910ed3b72599588b2
+            bevformer_base_decoder.ModelGraph.bin.txt: cdfc39f2337f613de7777c2c4167790ee3054197e4303a66b72e06775d40c7a2
+            bevformer_base_decoder.meta: d2cce2595a4cf86c38f090007f45335dc77b549356750afb9ea81fb0e2514b20
+            bevformer_base_decoder.sdag.bin: 5cfb91a0a1253fe4106c1a52511b0b2c43b966324cb50a5b69be69ff84985b47
+            weights.bin: 4afaff3d62b19a381bcbcb98a7cd6531f535a603656c41963210c651be4f0a9a
+          board_status: supported
+        - package: bevformer_base_head-a1000
+          stage: head
+          path: model/a1000/bevformer_base_head-a1000
+          config: conversion/configs/a1000/bevformer_base_head-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevformer_base_head-a1000/bev3d.md
+          model_uid: 2989138326
+          inputs:
+          - name: inter_states_0
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_1
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_2
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_3
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_4
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_5
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_0
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_1
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_2
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_3
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_4
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_0
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_1
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_2
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_3
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_4
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          n_outputs: 12
+          size: 1888175
+          files:
+            bevformer_base_head.ModelGraph.bin: 0c17e0b61f391b686349ae730c53a07c82f13d0a8f8cc0ca2e856eb30420b53d
+            bevformer_base_head.ModelGraph.bin.txt: a504cdc9569dfba1fa195c7456969066bd74fd992cad77815121620756cb5117
+            bevformer_base_head.meta: 852c5d354aa7365fdf9a2382107f7b2c90e96da91038583dd884b1a9ebf9673a
+            bevformer_base_head.sdag.bin: 80955f5f5b3d6cb0a7645572dccaa7ac38796c202ea7ebb04abd8b2af3b3bd7d
+            weights.bin: ca8ac0bb5058eb7e9d49767702af60fbb51397c9ed44aee54b01960c12dde9f1
+          board_status: supported
+      c1200:
+        parts:
+        - package: bevformer_base_backbone-c1200
+          stage: backbone
+          path: model/c1200/bevformer_base_backbone-c1200
+          config: conversion/configs/c1200/bevformer_base_backbone-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_base_backbone-c1200/bev3d.md
+          model_uid: 1726980799
+          inputs:
+          - name: image
+            shape:
+            - 1
+            - 3
+            - 480
+            - 800
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 800
+            - 480
+            - 1
+          n_outputs: 4
+          size: 46698626
+          files:
+            bevformer_base_backbone.ModelGraph.bin: c5772de084ac35a96583c245b2fc4d986316ff116119f4945e61a425d26d025b
+            bevformer_base_backbone.ModelGraph.bin.txt: bd3c667d285cf6f0d487849261e8a73ca6cce72c8e12ac01073cb23a81b091e3
+            bevformer_base_backbone.meta: c4f00e60159803bcb24a8a25b73b8bfe80ad1f6bb58d057a89c4061da045a3c8
+            bevformer_base_backbone.sdag.bin: 9b16b042d53925eca09ec7d39b340d189a264dc6e0d311898a0dad0bdf9c83de
+            weights.bin: e0dd7bb7e1458c4cece26794b5a3ba053cff9ef535334f5e8f5d7ba595a799eb
+          board_status: supported
+        - package: bevformer_base_decoder-c1200
+          stage: decoder
+          path: model/c1200/bevformer_base_decoder-c1200
+          config: conversion/configs/c1200/bevformer_base_decoder-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_base_decoder-c1200/bev3d.md
+          model_uid: 291047829
+          inputs:
+          - name: bev_embed_after_downsample
+            shape:
+            - 1
+            - 256
+            - 128
+            - 128
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 128
+            - 128
+            - 1
+          n_outputs: 18
+          size: 17208227
+          files:
+            bevformer_base_decoder.ModelGraph.bin: 9101c7d19aa6e1bc7bbecf1d066e93d1b34ee226f5d7e2a1029df661e850065c
+            bevformer_base_decoder.ModelGraph.bin.txt: 9ba90012a1b8594f86880b008c4dacb66897fc48c03ae7c259f7bd9e217d336b
+            bevformer_base_decoder.meta: 4dfed5d89dc863067d9b8c8cab7cbf90abe7cf2fb06b680f3e9ba0b0a8cce35b
+            bevformer_base_decoder.sdag.bin: 074b57f2ef27ff823c42674b752ff18405d40d2806262065d70193ba5504a2d5
+            weights.bin: d967fe82f3912804b2444f3934adacc7c93d568e91bde43d555c55b86ff03dff
+          board_status: supported
+        - package: bevformer_base_head-c1200
+          stage: head
+          path: model/c1200/bevformer_base_head-c1200
+          config: conversion/configs/c1200/bevformer_base_head-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_base_head-c1200/bev3d.md
+          model_uid: 1219047061
+          inputs:
+          - name: inter_states_0
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_1
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_2
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_3
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_4
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_5
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_0
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_1
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_2
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_3
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_4
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_0
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_1
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_2
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_3
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_4
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          n_outputs: 12
+          size: 1863598
+          files:
+            bevformer_base_head.ModelGraph.bin: 0c17e0b61f391b686349ae730c53a07c82f13d0a8f8cc0ca2e856eb30420b53d
+            bevformer_base_head.ModelGraph.bin.txt: a504cdc9569dfba1fa195c7456969066bd74fd992cad77815121620756cb5117
+            bevformer_base_head.meta: 1bebaee9dff69cf6f3f623d19c1db7a7a7b07cfe835613cc0dd0a9218ed8bd77
+            bevformer_base_head.sdag.bin: f984b6a96d084c4b4346a4c732aab5d082f9b3c56770b3d5ac39b7649f2c317c
+            weights.bin: f8654cc3d499e4350095de91e2700e6b95e48192039c7b6b83464a105cff74b9
+          board_status: supported
+  bevformer_small:
+    task: bev3d
+    chips:
+      a1000:
+        parts:
+        - package: bevformer_small_backbone-a1000
+          stage: backbone
+          path: model/a1000/bevformer_small_backbone-a1000
+          config: conversion/configs/a1000/bevformer_small_backbone-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevformer_small_backbone-a1000/bev3d.md
+          model_uid: 2421353328
+          inputs:
+          - name: image
+            shape:
+            - 1
+            - 3
+            - 480
+            - 800
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 800
+            - 480
+            - 1
+          n_outputs: 1
+          size: 44511566
+          files:
+            bevformer_small_backbone.ModelGraph.bin: 855d04e8c0328fcdda016d9786e03b70a7e6366cb874c333e7343b69548533ed
+            bevformer_small_backbone.ModelGraph.bin.txt: e3467192bf120e8cbe0cb0b748d2a07b2ea897348da6755f71464cf61a26f221
+            bevformer_small_backbone.meta: 6c617422ebef372e5ff917f6e9fad05e57c2e76c513b89dfeed6d1f94d73e9ea
+            bevformer_small_backbone.sdag.bin: 0fdc8a6120e00558ee32c6eb1806a7a0ca33f5a898c4ca4ded823fb16bf6b33e
+            weights.bin: 2458aee3b352745463c73c0c3b139edd6aeb59fc1ea8e114cc92b0f1cdf61a62
+          board_status: supported
+        - package: bevformer_small_decoder-a1000
+          stage: decoder
+          path: model/a1000/bevformer_small_decoder-a1000
+          config: conversion/configs/a1000/bevformer_small_decoder-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevformer_small_decoder-a1000/bev3d.md
+          model_uid: 3801193676
+          inputs:
+          - name: bev_embed_after_downsample
+            shape:
+            - 1
+            - 256
+            - 128
+            - 128
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 128
+            - 128
+            - 1
+          n_outputs: 18
+          size: 18551715
+          files:
+            bevformer_small_decoder.ModelGraph.bin: b5546aec4a4a058de5e5336027d098b32d59cf77b1dd992910ed3b72599588b2
+            bevformer_small_decoder.ModelGraph.bin.txt: cdfc39f2337f613de7777c2c4167790ee3054197e4303a66b72e06775d40c7a2
+            bevformer_small_decoder.meta: d17fdf380f210462d584ec21de09a6736b0c8c1c9f29bdbd91d4f17fb842968b
+            bevformer_small_decoder.sdag.bin: efe8b03d42098415ca8048be5afcf1b1a216ac4e0b066fcecaece0373c63b906
+            weights.bin: 4a325ba95be73da210c7763f3f932052fb687ea9d7ccb535f8eceabae2d84d44
+          board_status: supported
+        - package: bevformer_small_head-a1000
+          stage: head
+          path: model/a1000/bevformer_small_head-a1000
+          config: conversion/configs/a1000/bevformer_small_head-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevformer_small_head-a1000/bev3d.md
+          model_uid: 1911896777
+          inputs:
+          - name: inter_states_0
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_1
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_2
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_3
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_4
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_5
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_0
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_1
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_2
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_3
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_4
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_0
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_1
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_2
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_3
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_4
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          n_outputs: 12
+          size: 1888176
+          files:
+            bevformer_small_head.ModelGraph.bin: 0c17e0b61f391b686349ae730c53a07c82f13d0a8f8cc0ca2e856eb30420b53d
+            bevformer_small_head.ModelGraph.bin.txt: a504cdc9569dfba1fa195c7456969066bd74fd992cad77815121620756cb5117
+            bevformer_small_head.meta: 316d50964cd4d69f77802a986b00129ae3442b09a9eecf6dc3f5fc2868782f76
+            bevformer_small_head.sdag.bin: 44b86bce8549a4b0d3230bf46b89ceb3457b92e6dec4a39b31f1b65433f4c4ee
+            weights.bin: 125185a66ab6e54213a1f9e723d4a22db92b684a3d10ba09aefe27570fd01ff3
+          board_status: supported
+      c1200:
+        parts:
+        - package: bevformer_small_backbone-c1200
+          stage: backbone
+          path: model/c1200/bevformer_small_backbone-c1200
+          config: conversion/configs/c1200/bevformer_small_backbone-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_small_backbone-c1200/bev3d.md
+          model_uid: 1643764409
+          inputs:
+          - name: image
+            shape:
+            - 1
+            - 3
+            - 480
+            - 800
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 800
+            - 480
+            - 1
+          n_outputs: 1
+          size: 44511564
+          files:
+            bevformer_small_backbone.ModelGraph.bin: 855d04e8c0328fcdda016d9786e03b70a7e6366cb874c333e7343b69548533ed
+            bevformer_small_backbone.ModelGraph.bin.txt: e3467192bf120e8cbe0cb0b748d2a07b2ea897348da6755f71464cf61a26f221
+            bevformer_small_backbone.meta: 8587be087736dc0fc3ea35012d887df2a34452edeacf7e2d14ddd4b5e84fb756
+            bevformer_small_backbone.sdag.bin: aa8c26ecf5d3865505f330cb3df445536c92877a4893ba72ee53b09e7dce75d9
+            weights.bin: 097137b1018d7f3a045aeafeedbcc5b1f70bcb659ecd658f53197c36601d7356
+          board_status: supported
+        - package: bevformer_small_decoder-c1200
+          stage: decoder
+          path: model/c1200/bevformer_small_decoder-c1200
+          config: conversion/configs/c1200/bevformer_small_decoder-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_small_decoder-c1200/bev3d.md
+          model_uid: 1638333265
+          inputs:
+          - name: bev_embed_after_downsample
+            shape:
+            - 1
+            - 256
+            - 128
+            - 128
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 128
+            - 128
+            - 1
+          n_outputs: 18
+          size: 17208226
+          files:
+            bevformer_small_decoder.ModelGraph.bin: 9101c7d19aa6e1bc7bbecf1d066e93d1b34ee226f5d7e2a1029df661e850065c
+            bevformer_small_decoder.ModelGraph.bin.txt: 9ba90012a1b8594f86880b008c4dacb66897fc48c03ae7c259f7bd9e217d336b
+            bevformer_small_decoder.meta: b9151bf998ed48e874f93a9d109ae2299b04a8001f4e2e02599374c11593ed5d
+            bevformer_small_decoder.sdag.bin: ae44c25f385eddc4748639563a742f33eee4ff47006a2bdcb28738035935db88
+            weights.bin: ac4e30f154f7507f28b7c1bb19a2e44b9ae1f06277da0ae8817e0f6743753aac
+          board_status: supported
+        - package: bevformer_small_head-c1200
+          stage: head
+          path: model/c1200/bevformer_small_head-c1200
+          config: conversion/configs/c1200/bevformer_small_head-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_small_head-c1200/bev3d.md
+          model_uid: 944058908
+          inputs:
+          - name: inter_states_0
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_1
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_2
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_3
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_4
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_5
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_0
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_1
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_2
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_3
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_4
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_0
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_1
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_2
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_3
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_4
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          n_outputs: 12
+          size: 1863598
+          files:
+            bevformer_small_head.ModelGraph.bin: 0c17e0b61f391b686349ae730c53a07c82f13d0a8f8cc0ca2e856eb30420b53d
+            bevformer_small_head.ModelGraph.bin.txt: a504cdc9569dfba1fa195c7456969066bd74fd992cad77815121620756cb5117
+            bevformer_small_head.meta: 987ad2d0b5b688fa8913a8bc76b32ca2f483f705dbbcd964f8cf9397a1c97ec7
+            bevformer_small_head.sdag.bin: b54e1a8104ae0de447a7e3a581e2d8e1f18ad48d86e7f6d837bb1c4ca388ee7d
+            weights.bin: bf8e009046ee6372cfa5cc05d7b4a704f7dff76caecfce8543d0216c1ccd64ea
+          board_status: supported
+  bevformer_tiny:
+    task: bev3d
+    chips:
+      a1000:
+        parts:
+        - package: bevformer_tiny_backbone-a1000
+          stage: backbone
+          path: model/a1000/bevformer_tiny_backbone-a1000
+          config: conversion/configs/a1000/bevformer_tiny_backbone-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevformer_tiny_backbone-a1000/bev3d.md
+          model_uid: 336240915
+          inputs:
+          - name: input.1
+            shape:
+            - 1
+            - 3
+            - 480
+            - 800
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 800
+            - 480
+            - 1
+          n_outputs: 1
+          size: 25051927
+          files:
+            bevformer_tiny_backbone.ModelGraph.bin: fc6db040420c97edf4224d02145436f32dea62a52821a9772329d6d52f37d30e
+            bevformer_tiny_backbone.ModelGraph.bin.txt: f4f8fd5123dba0ea8f40045b0c06c33f777b0280eefe577e7da8e8136750ccf4
+            bevformer_tiny_backbone.meta: 4f3478458647797f0407ca38facb2c71cb40c7ae3585235a3b7d6075559a52d9
+            bevformer_tiny_backbone.sdag.bin: 1c01d1e84359c8183b2773c06197ec16b5dc27cedca7ac14d4c89a03506861f3
+            weights.bin: fa47f22ab9ba4c0b0e4b074c6ff59c0bdc57ce37f84b45bcc0f064a470cbbbc4
+          board_status: supported
+        - package: bevformer_tiny_decoder-a1000
+          stage: decoder
+          path: model/a1000/bevformer_tiny_decoder-a1000
+          config: conversion/configs/a1000/bevformer_tiny_decoder-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevformer_tiny_decoder-a1000/bev3d.md
+          model_uid: 188340672
+          inputs:
+          - name: bev_embed_after_downsample
+            shape:
+            - 1
+            - 256
+            - 128
+            - 128
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 128
+            - 128
+            - 1
+          n_outputs: 18
+          size: 18551716
+          files:
+            bevformer_tiny_decoder.ModelGraph.bin: b5546aec4a4a058de5e5336027d098b32d59cf77b1dd992910ed3b72599588b2
+            bevformer_tiny_decoder.ModelGraph.bin.txt: cdfc39f2337f613de7777c2c4167790ee3054197e4303a66b72e06775d40c7a2
+            bevformer_tiny_decoder.meta: 3803603db681fc8697d7b7670756dc0a5c96ce7542322efd4b613e3702b30021
+            bevformer_tiny_decoder.sdag.bin: 20734bb7b3838c84d695b3b04da907a4e68e683e4635b96daaf0131a714a2c6a
+            weights.bin: a7083ae41204f7b2c0b382a1972e70491dd0fe329262d60421c4333007d26819
+          board_status: supported
+        - package: bevformer_tiny_head-a1000
+          stage: head
+          path: model/a1000/bevformer_tiny_head-a1000
+          config: conversion/configs/a1000/bevformer_tiny_head-a1000/bev3d.yaml
+          benchmark: benchmarks/a1000/bevformer_tiny_head-a1000/bev3d.md
+          model_uid: 4207722342
+          inputs:
+          - name: inter_states_0
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_1
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_2
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_3
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_4
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_5
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_0
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_1
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_2
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_3
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_4
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_0
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_1
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_2
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_3
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_4
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          n_outputs: 12
+          size: 1888178
+          files:
+            bevformer_tiny_head.ModelGraph.bin: 0c17e0b61f391b686349ae730c53a07c82f13d0a8f8cc0ca2e856eb30420b53d
+            bevformer_tiny_head.ModelGraph.bin.txt: a504cdc9569dfba1fa195c7456969066bd74fd992cad77815121620756cb5117
+            bevformer_tiny_head.meta: c05c0816a8658e48a9d9e16a186f18d716da7e33373d436b88061bd190c6affe
+            bevformer_tiny_head.sdag.bin: 350ca8a01615c65f7d3c3df10cebff36c99609b00a1124647339547da278ec17
+            weights.bin: decca32e7eff0a8647a88324647807136cfff491bfbc174ecb01eaaadb971a73
+          board_status: supported
+      c1200:
+        parts:
+        - package: bevformer_tiny_backbone-c1200
+          stage: backbone
+          path: model/c1200/bevformer_tiny_backbone-c1200
+          config: conversion/configs/c1200/bevformer_tiny_backbone-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_tiny_backbone-c1200/bev3d.md
+          model_uid: 1177893709
+          inputs:
+          - name: input.1
+            shape:
+            - 1
+            - 3
+            - 480
+            - 800
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 800
+            - 480
+            - 1
+          n_outputs: 1
+          size: 25051926
+          files:
+            bevformer_tiny_backbone.ModelGraph.bin: fc6db040420c97edf4224d02145436f32dea62a52821a9772329d6d52f37d30e
+            bevformer_tiny_backbone.ModelGraph.bin.txt: f4f8fd5123dba0ea8f40045b0c06c33f777b0280eefe577e7da8e8136750ccf4
+            bevformer_tiny_backbone.meta: 3af19f19b58c3f798d0c4c73736c8a474e959ba21eee998fc209eb1027aae74b
+            bevformer_tiny_backbone.sdag.bin: 911b44982eb185643185d6d357ac6b483a9a08da3a5abda0f24b017b7a4d1493
+            weights.bin: 05a000bda91dd4f55bc55dad177ec6bb1d2eb7ced1f75408450f1bf6683f36c8
+          board_status: supported
+        - package: bevformer_tiny_encoder_preprocess-c1200
+          stage: encoder_preprocess
+          path: model/c1200/bevformer_tiny_encoder_preprocess-c1200
+          config: conversion/configs/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.md
+          model_uid: 2651052489
+          inputs:
+          - name: img_feats
+            shape:
+            - 1
+            - 256
+            - 15
+            - 25
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 25
+            - 15
+            - 1
+          - name: /depth_net/context_se/gate/Sigmoid_output_0
+            shape:
+            - 1
+            - 256
+            - 1
+            - 1
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 1
+            - 1
+            - 1
+          - name: /depth_net/depth_se/gate/Sigmoid_output_0
+            shape:
+            - 1
+            - 256
+            - 1
+            - 1
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 1
+            - 1
+            - 1
+          n_outputs: 2
+          size: 5367907
+          files:
+            bevformer_tiny_encoder_preprocess.ModelGraph.bin: c520c5128dbaf10d64433d0398ef4b095a54728f11391211a031f89394fe5101
+            bevformer_tiny_encoder_preprocess.ModelGraph.bin.txt: 1fa10741211900eafb523d3fef30140604c8ad52e4fd1c0a8099ed183da511a2
+            bevformer_tiny_encoder_preprocess.meta: 45667c0f74d42726251f74194becfce36b50438df3d9ebdb5bf3806bec977d57
+            bevformer_tiny_encoder_preprocess.sdag.bin: 9d677dd60c5664209e2c4799dfae1e7b3f3178e70308c53067c3098b8deac760
+            weights.bin: cd0fefcc5034ab75624073b75a31e83809852d2c6bd5f9707c11f9c8d6bb3f93
+          board_status: supported
+        - package: bevformer_tiny_encoder_downsample-c1200
+          stage: encoder_downsample
+          path: model/c1200/bevformer_tiny_encoder_downsample-c1200
+          config: conversion/configs/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.md
+          model_uid: 4260922009
+          inputs:
+          - name: bev_embed_before_downsample
+            shape:
+            - 1
+            - 256
+            - 512
+            - 512
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 512
+            - 512
+            - 1
+          n_outputs: 1
+          size: 2373236
+          files:
+            bevformer_tiny_encoder_downsample.ModelGraph.bin: ecf7a9d46ae202a3c0bf9348d6d9ff06ff2a4f7f856bcb307cdc8760ad85ef0d
+            bevformer_tiny_encoder_downsample.ModelGraph.bin.txt: abcee167302ef10b552c2a6acd4b7eeba333941cdafae7c505a61c614d972545
+            bevformer_tiny_encoder_downsample.meta: 8e37a45d78b16a6efdb4f4a9b86a290472cce7f8e12a2af011e3c070c138fcb5
+            bevformer_tiny_encoder_downsample.sdag.bin: ac56d670b1216668a19de3f8043e1eb098d1d440fbfcb9dcd911e5e21fc1ff89
+            weights.bin: f177f2ad1271bf890cbb59b2250d56307cbec50a00742e78858261339f02195b
+          board_status: supported
+        - package: bevformer_tiny_decoder-c1200
+          stage: decoder
+          path: model/c1200/bevformer_tiny_decoder-c1200
+          config: conversion/configs/c1200/bevformer_tiny_decoder-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_tiny_decoder-c1200/bev3d.md
+          model_uid: 2882645414
+          inputs:
+          - name: bev_embed_after_downsample
+            shape:
+            - 1
+            - 256
+            - 128
+            - 128
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 128
+            - 128
+            - 1
+          n_outputs: 18
+          size: 17208228
+          files:
+            bevformer_tiny_decoder.ModelGraph.bin: 9101c7d19aa6e1bc7bbecf1d066e93d1b34ee226f5d7e2a1029df661e850065c
+            bevformer_tiny_decoder.ModelGraph.bin.txt: 9ba90012a1b8594f86880b008c4dacb66897fc48c03ae7c259f7bd9e217d336b
+            bevformer_tiny_decoder.meta: c250762d8ac4cb5c6220f1b00d9cb4dac0c99865b1cc56851e313a5ee14e6ff3
+            bevformer_tiny_decoder.sdag.bin: c9371a3048e011dc0ec1413e538a6fa80125c868e497d61827c4283dcbbe8e54
+            weights.bin: 27422916b2e41489051763e716b49eb63998304486bd0a1e78d1501ac6fe07ef
+          board_status: supported
+        - package: bevformer_tiny_head-c1200
+          stage: head
+          path: model/c1200/bevformer_tiny_head-c1200
+          config: conversion/configs/c1200/bevformer_tiny_head-c1200/bev3d.yaml
+          benchmark: benchmarks/c1200/bevformer_tiny_head-c1200/bev3d.md
+          model_uid: 3150429871
+          inputs:
+          - name: inter_states_0
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_1
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_2
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_3
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_4
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_states_5
+            shape:
+            - 1
+            - 256
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 256
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_0
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_1
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_2
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_3
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_xy_4
+            shape:
+            - 1
+            - 64
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 64
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_0
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_1
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_2
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_3
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          - name: inter_references_z_4
+            shape:
+            - 1
+            - 1
+            - 1
+            - 900
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: DWH
+            pitch:
+            - 16
+            - 900
+            - 1
+            - 1
+          n_outputs: 12
+          size: 1863601
+          files:
+            bevformer_tiny_head.ModelGraph.bin: 0c17e0b61f391b686349ae730c53a07c82f13d0a8f8cc0ca2e856eb30420b53d
+            bevformer_tiny_head.ModelGraph.bin.txt: a504cdc9569dfba1fa195c7456969066bd74fd992cad77815121620756cb5117
+            bevformer_tiny_head.meta: 33d305a906818877478b8eb78b9b0611096b1209153973adb682f515c7d148f5
+            bevformer_tiny_head.sdag.bin: 6d67abd66957baac90ca406feb55b046c920fd4380e62097a6113e6cad9e4eb1
+            weights.bin: eabd8116b5d5a48254f0b1c1928bd1fbd6d2d477f2e6e87ccdc2c6f718ef2e28
+          board_status: supported
