@@ -31,28 +31,28 @@ bstnnx_run --config configs/a1000/bevformer_base_decoder-a1000/bev3d.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `bevformer_base_backbone-a1000` | [configs/a1000/bevformer_base_backbone-a1000/bev3d.yaml](configs/a1000/bevformer_base_backbone-a1000/bev3d.yaml) | `./assets/bevformer_base_backbone/bevformer_base_backbone.onnx` | 是 | 随机 |
-| A1000 | `bevformer_base_decoder-a1000` | [configs/a1000/bevformer_base_decoder-a1000/bev3d.yaml](configs/a1000/bevformer_base_decoder-a1000/bev3d.yaml) | `./assets/bevformer_base_decoder/bevformer_base_decoder.onnx` | 是 | 随机 |
-| A1000 | `bevformer_base_head-a1000` | [configs/a1000/bevformer_base_head-a1000/bev3d.yaml](configs/a1000/bevformer_base_head-a1000/bev3d.yaml) | `./assets/bevformer_base_head/bevformer_base_head.onnx` | 是 | 随机 |
-| C1200 | `bevformer_base_backbone-c1200` | [configs/c1200/bevformer_base_backbone-c1200/bev3d.yaml](configs/c1200/bevformer_base_backbone-c1200/bev3d.yaml) | `./assets/bevformer_base_backbone/bevformer_base_backbone.onnx` | 是 | 随机 |
-| C1200 | `bevformer_base_decoder-c1200` | [configs/c1200/bevformer_base_decoder-c1200/bev3d.yaml](configs/c1200/bevformer_base_decoder-c1200/bev3d.yaml) | `./assets/bevformer_base_decoder/bevformer_base_decoder.onnx` | 是 | 随机 |
-| C1200 | `bevformer_base_head-c1200` | [configs/c1200/bevformer_base_head-c1200/bev3d.yaml](configs/c1200/bevformer_base_head-c1200/bev3d.yaml) | `./assets/bevformer_base_head/bevformer_base_head.onnx` | 是 | 随机 |
-| A1000 | `bevformer_small_backbone-a1000` | [configs/a1000/bevformer_small_backbone-a1000/bev3d.yaml](configs/a1000/bevformer_small_backbone-a1000/bev3d.yaml) | `./assets/bevformer_small_backbone/bevformer_small_backbone.onnx` | 是 | 随机 |
-| A1000 | `bevformer_small_decoder-a1000` | [configs/a1000/bevformer_small_decoder-a1000/bev3d.yaml](configs/a1000/bevformer_small_decoder-a1000/bev3d.yaml) | `./assets/bevformer_small_decoder/bevformer_small_decoder.onnx` | 是 | 随机 |
-| A1000 | `bevformer_small_head-a1000` | [configs/a1000/bevformer_small_head-a1000/bev3d.yaml](configs/a1000/bevformer_small_head-a1000/bev3d.yaml) | `./assets/bevformer_small_head/bevformer_small_head.onnx` | 是 | 随机 |
-| C1200 | `bevformer_small_backbone-c1200` | [configs/c1200/bevformer_small_backbone-c1200/bev3d.yaml](configs/c1200/bevformer_small_backbone-c1200/bev3d.yaml) | `./assets/bevformer_small_backbone/bevformer_small_backbone.onnx` | 是 | 随机 |
-| C1200 | `bevformer_small_decoder-c1200` | [configs/c1200/bevformer_small_decoder-c1200/bev3d.yaml](configs/c1200/bevformer_small_decoder-c1200/bev3d.yaml) | `./assets/bevformer_small_decoder/bevformer_small_decoder.onnx` | 是 | 随机 |
-| C1200 | `bevformer_small_head-c1200` | [configs/c1200/bevformer_small_head-c1200/bev3d.yaml](configs/c1200/bevformer_small_head-c1200/bev3d.yaml) | `./assets/bevformer_small_head/bevformer_small_head.onnx` | 是 | 随机 |
-| A1000 | `bevformer_tiny_backbone-a1000` | [configs/a1000/bevformer_tiny_backbone-a1000/bev3d.yaml](configs/a1000/bevformer_tiny_backbone-a1000/bev3d.yaml) | `./assets/bevformer_tiny_backbone/bevformer_tiny_backbone.onnx` | 是 | 随机 |
-| A1000 | `bevformer_tiny_decoder-a1000` | [configs/a1000/bevformer_tiny_decoder-a1000/bev3d.yaml](configs/a1000/bevformer_tiny_decoder-a1000/bev3d.yaml) | `./assets/bevformer_tiny_decoder/bevformer_tiny_decoder.onnx` | 是 | 随机 |
-| A1000 | `bevformer_tiny_head-a1000` | [configs/a1000/bevformer_tiny_head-a1000/bev3d.yaml](configs/a1000/bevformer_tiny_head-a1000/bev3d.yaml) | `./assets/bevformer_tiny_head/bevformer_tiny_head.onnx` | 是 | 随机 |
-| C1200 | `bevformer_tiny_backbone-c1200` | [configs/c1200/bevformer_tiny_backbone-c1200/bev3d.yaml](configs/c1200/bevformer_tiny_backbone-c1200/bev3d.yaml) | `./assets/bevformer_tiny_backbone/bevformer_tiny_backbone.onnx` | 是 | 随机 |
-| C1200 | `bevformer_tiny_encoder_preprocess-c1200` | [configs/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.yaml](configs/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.yaml) | `./assets/bevformer_tiny_encoder_preprocess/bevformer_tiny_encoder_preprocess.onnx` | 是 | 随机 |
-| C1200 | `bevformer_tiny_encoder_downsample-c1200` | [configs/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.yaml](configs/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.yaml) | `./assets/bevformer_tiny_encoder_downsample/bevformer_tiny_encoder_downsample.onnx` | 是 | 随机 |
-| C1200 | `bevformer_tiny_decoder-c1200` | [configs/c1200/bevformer_tiny_decoder-c1200/bev3d.yaml](configs/c1200/bevformer_tiny_decoder-c1200/bev3d.yaml) | `./assets/bevformer_tiny_decoder/bevformer_tiny_decoder.onnx` | 是 | 随机 |
-| C1200 | `bevformer_tiny_head-c1200` | [configs/c1200/bevformer_tiny_head-c1200/bev3d.yaml](configs/c1200/bevformer_tiny_head-c1200/bev3d.yaml) | `./assets/bevformer_tiny_head/bevformer_tiny_head.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `bevformer_base_backbone-a1000` | [configs/a1000/bevformer_base_backbone-a1000/bev3d.yaml](configs/a1000/bevformer_base_backbone-a1000/bev3d.yaml) | `./assets/bevformer_base_backbone/bevformer_base_backbone.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `bevformer_base_decoder-a1000` | [configs/a1000/bevformer_base_decoder-a1000/bev3d.yaml](configs/a1000/bevformer_base_decoder-a1000/bev3d.yaml) | `./assets/bevformer_base_decoder/bevformer_base_decoder.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `bevformer_base_head-a1000` | [configs/a1000/bevformer_base_head-a1000/bev3d.yaml](configs/a1000/bevformer_base_head-a1000/bev3d.yaml) | `./assets/bevformer_base_head/bevformer_base_head.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_base_backbone-c1200` | [configs/c1200/bevformer_base_backbone-c1200/bev3d.yaml](configs/c1200/bevformer_base_backbone-c1200/bev3d.yaml) | `./assets/bevformer_base_backbone/bevformer_base_backbone.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_base_decoder-c1200` | [configs/c1200/bevformer_base_decoder-c1200/bev3d.yaml](configs/c1200/bevformer_base_decoder-c1200/bev3d.yaml) | `./assets/bevformer_base_decoder/bevformer_base_decoder.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_base_head-c1200` | [configs/c1200/bevformer_base_head-c1200/bev3d.yaml](configs/c1200/bevformer_base_head-c1200/bev3d.yaml) | `./assets/bevformer_base_head/bevformer_base_head.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `bevformer_small_backbone-a1000` | [configs/a1000/bevformer_small_backbone-a1000/bev3d.yaml](configs/a1000/bevformer_small_backbone-a1000/bev3d.yaml) | `./assets/bevformer_small_backbone/bevformer_small_backbone.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `bevformer_small_decoder-a1000` | [configs/a1000/bevformer_small_decoder-a1000/bev3d.yaml](configs/a1000/bevformer_small_decoder-a1000/bev3d.yaml) | `./assets/bevformer_small_decoder/bevformer_small_decoder.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `bevformer_small_head-a1000` | [configs/a1000/bevformer_small_head-a1000/bev3d.yaml](configs/a1000/bevformer_small_head-a1000/bev3d.yaml) | `./assets/bevformer_small_head/bevformer_small_head.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_small_backbone-c1200` | [configs/c1200/bevformer_small_backbone-c1200/bev3d.yaml](configs/c1200/bevformer_small_backbone-c1200/bev3d.yaml) | `./assets/bevformer_small_backbone/bevformer_small_backbone.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_small_decoder-c1200` | [configs/c1200/bevformer_small_decoder-c1200/bev3d.yaml](configs/c1200/bevformer_small_decoder-c1200/bev3d.yaml) | `./assets/bevformer_small_decoder/bevformer_small_decoder.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_small_head-c1200` | [configs/c1200/bevformer_small_head-c1200/bev3d.yaml](configs/c1200/bevformer_small_head-c1200/bev3d.yaml) | `./assets/bevformer_small_head/bevformer_small_head.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `bevformer_tiny_backbone-a1000` | [configs/a1000/bevformer_tiny_backbone-a1000/bev3d.yaml](configs/a1000/bevformer_tiny_backbone-a1000/bev3d.yaml) | `./assets/bevformer_tiny_backbone/bevformer_tiny_backbone.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `bevformer_tiny_decoder-a1000` | [configs/a1000/bevformer_tiny_decoder-a1000/bev3d.yaml](configs/a1000/bevformer_tiny_decoder-a1000/bev3d.yaml) | `./assets/bevformer_tiny_decoder/bevformer_tiny_decoder.onnx` | 是 | 随机 |
+| NX-3000-D008-M | `bevformer_tiny_head-a1000` | [configs/a1000/bevformer_tiny_head-a1000/bev3d.yaml](configs/a1000/bevformer_tiny_head-a1000/bev3d.yaml) | `./assets/bevformer_tiny_head/bevformer_tiny_head.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_tiny_backbone-c1200` | [configs/c1200/bevformer_tiny_backbone-c1200/bev3d.yaml](configs/c1200/bevformer_tiny_backbone-c1200/bev3d.yaml) | `./assets/bevformer_tiny_backbone/bevformer_tiny_backbone.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_tiny_encoder_preprocess-c1200` | [configs/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.yaml](configs/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.yaml) | `./assets/bevformer_tiny_encoder_preprocess/bevformer_tiny_encoder_preprocess.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_tiny_encoder_downsample-c1200` | [configs/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.yaml](configs/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.yaml) | `./assets/bevformer_tiny_encoder_downsample/bevformer_tiny_encoder_downsample.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_tiny_decoder-c1200` | [configs/c1200/bevformer_tiny_decoder-c1200/bev3d.yaml](configs/c1200/bevformer_tiny_decoder-c1200/bev3d.yaml) | `./assets/bevformer_tiny_decoder/bevformer_tiny_decoder.onnx` | 是 | 随机 |
+| NX-5000-D016-M | `bevformer_tiny_head-c1200` | [configs/c1200/bevformer_tiny_head-c1200/bev3d.yaml](configs/c1200/bevformer_tiny_head-c1200/bev3d.yaml) | `./assets/bevformer_tiny_head/bevformer_tiny_head.onnx` | 是 | 随机 |
 
 ## 输入格式
 

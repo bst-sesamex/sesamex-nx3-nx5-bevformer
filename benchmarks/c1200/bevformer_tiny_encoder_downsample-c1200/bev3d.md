@@ -1,6 +1,6 @@
 # BEVFormer · `bevformer_tiny_encoder_downsample-c1200`
 
-Multi-camera 3D detection · NX-5 (C1200) · BSTNNX `8.3.1-de1720ad` · model `bevformer_tiny` · part 3 of 5 (`encoder_downsample`)
+Multi-camera 3D detection · NX-5000-D016-M · BSTNNX `8.3.1-de1720ad` · model `bevformer_tiny` · part 3 of 5 (`encoder_downsample`)
 
 Parts in execution order: [`bevformer_tiny_backbone-c1200`](../../../benchmarks/c1200/bevformer_tiny_backbone-c1200/bev3d.md) → [`bevformer_tiny_encoder_preprocess-c1200`](../../../benchmarks/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.md) → **`bevformer_tiny_encoder_downsample-c1200`** → [`bevformer_tiny_decoder-c1200`](../../../benchmarks/c1200/bevformer_tiny_decoder-c1200/bev3d.md) → [`bevformer_tiny_head-c1200`](../../../benchmarks/c1200/bevformer_tiny_head-c1200/bev3d.md)
 
@@ -8,7 +8,7 @@ Parts in execution order: [`bevformer_tiny_backbone-c1200`](../../../benchmarks/
 
 | Item | Value |
 |---|---|
-| Board | Aura · NX-5 (C1200) |
+| Board | NX-5000-D016-M |
 | System | BST OS `V2.1.1_20261210-224245_391612`, kernel `6.1.64-rt17` |
 | Runtime | libbsnnrt `0.13.0`, bstnpu `0.2.3`, firmware `master-v8.0.0`, auto engine |
 | Tool | `tools/bench/bsnn_bench` (native C++17 build) |

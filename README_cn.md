@@ -2,9 +2,9 @@
 
 # BEVFormer
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-BEVFormer 多相机 3D 目标检测（tiny / small / base），在 NPU 上按 backbone、encoder、decoder、head 分段部署。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+BEVFormer 多相机 3D 目标检测（tiny / small / base），在 NPU 上按 backbone、encoder、decoder、head 分段部署。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -17,7 +17,7 @@ BEVFormer 多相机 3D 目标检测（tiny / small / base），在 NPU 上按 ba
 
 ### 部署说明
 
-- 分段：`backbone`（ResNet + FPN，`[1,3,480,800]`）、encoder 各段、6 层 Transformer `decoder` 与检测 `head`。`bevformer_tiny` 在 A1000 上为 3 段，在 C1200 上为 5 段。
+- 分段：`backbone`（ResNet + FPN，`[1,3,480,800]`）、encoder 各段、6 层 Transformer `decoder` 与检测 `head`。`bevformer_tiny` 在 NX-3000-D008-M 上为 3 段，在 NX-5000-D016-M 上为 5 段。
 - 运行时示例在 NPU 上执行各编译段并输出原始张量。相机几何、视角变换（BEV pooling）与 3D 解码属于上游流程的主机侧步骤，不包含在本仓库中。
 
 ### 上游预训练权重下载
@@ -26,11 +26,11 @@ BEVFormer 多相机 3D 目标检测（tiny / small / base），在 NPU 上按 ba
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）单次分段合计折算 FPS | NX-5（C1200）单次分段合计折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `bevformer_base` | 多相机 3D 检测 | 1x3x480x800 | 3 | 4.94 ([1](benchmarks/a1000/bevformer_base_backbone-a1000/bev3d.md) + [2](benchmarks/a1000/bevformer_base_decoder-a1000/bev3d.md) + [3](benchmarks/a1000/bevformer_base_head-a1000/bev3d.md)) | 7.19 ([1](benchmarks/c1200/bevformer_base_backbone-c1200/bev3d.md) + [2](benchmarks/c1200/bevformer_base_decoder-c1200/bev3d.md) + [3](benchmarks/c1200/bevformer_base_head-c1200/bev3d.md)) |
 | `bevformer_small` | 多相机 3D 检测 | 1x3x480x800 | 3 | 4.98 ([1](benchmarks/a1000/bevformer_small_backbone-a1000/bev3d.md) + [2](benchmarks/a1000/bevformer_small_decoder-a1000/bev3d.md) + [3](benchmarks/a1000/bevformer_small_head-a1000/bev3d.md)) | 7.25 ([1](benchmarks/c1200/bevformer_small_backbone-c1200/bev3d.md) + [2](benchmarks/c1200/bevformer_small_decoder-c1200/bev3d.md) + [3](benchmarks/c1200/bevformer_small_head-c1200/bev3d.md)) |
-| `bevformer_tiny` | 多相机 3D 检测 | 1x3x480x800 | 3 / 5（A1000 / C1200） | 5.39 ([1](benchmarks/a1000/bevformer_tiny_backbone-a1000/bev3d.md) + [2](benchmarks/a1000/bevformer_tiny_decoder-a1000/bev3d.md) + [3](benchmarks/a1000/bevformer_tiny_head-a1000/bev3d.md)) | 6.87 ([1](benchmarks/c1200/bevformer_tiny_backbone-c1200/bev3d.md) + [2](benchmarks/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.md) + [3](benchmarks/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.md) + [4](benchmarks/c1200/bevformer_tiny_decoder-c1200/bev3d.md) + [5](benchmarks/c1200/bevformer_tiny_head-c1200/bev3d.md)) |
+| `bevformer_tiny` | 多相机 3D 检测 | 1x3x480x800 | 3 / 5（NX-3000-D008-M / NX-5000-D016-M） | 5.39 ([1](benchmarks/a1000/bevformer_tiny_backbone-a1000/bev3d.md) + [2](benchmarks/a1000/bevformer_tiny_decoder-a1000/bev3d.md) + [3](benchmarks/a1000/bevformer_tiny_head-a1000/bev3d.md)) | 6.87 ([1](benchmarks/c1200/bevformer_tiny_backbone-c1200/bev3d.md) + [2](benchmarks/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.md) + [3](benchmarks/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.md) + [4](benchmarks/c1200/bevformer_tiny_decoder-c1200/bev3d.md) + [5](benchmarks/c1200/bevformer_tiny_head-c1200/bev3d.md)) |
 
 基准测试按每包一次计时，仅输出原始张量。图像段按单路输入计时，多路相机重复调用、主机侧几何变换和解码均不计入。
 
@@ -38,14 +38,14 @@ BEVFormer 多相机 3D 目标检测（tiny / small / base），在 NPU 上按 ba
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `bevformer_base` | `bevformer_base_backbone-a1000` → `bevformer_base_decoder-a1000` → `bevformer_base_head-a1000` | 64.0 MiB | [1](conversion/configs/a1000/bevformer_base_backbone-a1000/bev3d.yaml) [2](conversion/configs/a1000/bevformer_base_decoder-a1000/bev3d.yaml) [3](conversion/configs/a1000/bevformer_base_head-a1000/bev3d.yaml) | [1](benchmarks/a1000/bevformer_base_backbone-a1000/bev3d.md) [2](benchmarks/a1000/bevformer_base_decoder-a1000/bev3d.md) [3](benchmarks/a1000/bevformer_base_head-a1000/bev3d.md) |
-| C1200 | `bevformer_base` | `bevformer_base_backbone-c1200` → `bevformer_base_decoder-c1200` → `bevformer_base_head-c1200` | 62.7 MiB | [1](conversion/configs/c1200/bevformer_base_backbone-c1200/bev3d.yaml) [2](conversion/configs/c1200/bevformer_base_decoder-c1200/bev3d.yaml) [3](conversion/configs/c1200/bevformer_base_head-c1200/bev3d.yaml) | [1](benchmarks/c1200/bevformer_base_backbone-c1200/bev3d.md) [2](benchmarks/c1200/bevformer_base_decoder-c1200/bev3d.md) [3](benchmarks/c1200/bevformer_base_head-c1200/bev3d.md) |
-| A1000 | `bevformer_small` | `bevformer_small_backbone-a1000` → `bevformer_small_decoder-a1000` → `bevformer_small_head-a1000` | 61.9 MiB | [1](conversion/configs/a1000/bevformer_small_backbone-a1000/bev3d.yaml) [2](conversion/configs/a1000/bevformer_small_decoder-a1000/bev3d.yaml) [3](conversion/configs/a1000/bevformer_small_head-a1000/bev3d.yaml) | [1](benchmarks/a1000/bevformer_small_backbone-a1000/bev3d.md) [2](benchmarks/a1000/bevformer_small_decoder-a1000/bev3d.md) [3](benchmarks/a1000/bevformer_small_head-a1000/bev3d.md) |
-| C1200 | `bevformer_small` | `bevformer_small_backbone-c1200` → `bevformer_small_decoder-c1200` → `bevformer_small_head-c1200` | 60.6 MiB | [1](conversion/configs/c1200/bevformer_small_backbone-c1200/bev3d.yaml) [2](conversion/configs/c1200/bevformer_small_decoder-c1200/bev3d.yaml) [3](conversion/configs/c1200/bevformer_small_head-c1200/bev3d.yaml) | [1](benchmarks/c1200/bevformer_small_backbone-c1200/bev3d.md) [2](benchmarks/c1200/bevformer_small_decoder-c1200/bev3d.md) [3](benchmarks/c1200/bevformer_small_head-c1200/bev3d.md) |
-| A1000 | `bevformer_tiny` | `bevformer_tiny_backbone-a1000` → `bevformer_tiny_decoder-a1000` → `bevformer_tiny_head-a1000` | 43.4 MiB | [1](conversion/configs/a1000/bevformer_tiny_backbone-a1000/bev3d.yaml) [2](conversion/configs/a1000/bevformer_tiny_decoder-a1000/bev3d.yaml) [3](conversion/configs/a1000/bevformer_tiny_head-a1000/bev3d.yaml) | [1](benchmarks/a1000/bevformer_tiny_backbone-a1000/bev3d.md) [2](benchmarks/a1000/bevformer_tiny_decoder-a1000/bev3d.md) [3](benchmarks/a1000/bevformer_tiny_head-a1000/bev3d.md) |
-| C1200 | `bevformer_tiny` | `bevformer_tiny_backbone-c1200` → `bevformer_tiny_encoder_preprocess-c1200` → `bevformer_tiny_encoder_downsample-c1200` → `bevformer_tiny_decoder-c1200` → `bevformer_tiny_head-c1200` | 49.5 MiB | [1](conversion/configs/c1200/bevformer_tiny_backbone-c1200/bev3d.yaml) [2](conversion/configs/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.yaml) [3](conversion/configs/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.yaml) [4](conversion/configs/c1200/bevformer_tiny_decoder-c1200/bev3d.yaml) [5](conversion/configs/c1200/bevformer_tiny_head-c1200/bev3d.yaml) | [1](benchmarks/c1200/bevformer_tiny_backbone-c1200/bev3d.md) [2](benchmarks/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.md) [3](benchmarks/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.md) [4](benchmarks/c1200/bevformer_tiny_decoder-c1200/bev3d.md) [5](benchmarks/c1200/bevformer_tiny_head-c1200/bev3d.md) |
+| NX-3000-D008-M | `bevformer_base` | `bevformer_base_backbone-a1000` → `bevformer_base_decoder-a1000` → `bevformer_base_head-a1000` | 64.0 MiB | [1](conversion/configs/a1000/bevformer_base_backbone-a1000/bev3d.yaml) [2](conversion/configs/a1000/bevformer_base_decoder-a1000/bev3d.yaml) [3](conversion/configs/a1000/bevformer_base_head-a1000/bev3d.yaml) | [1](benchmarks/a1000/bevformer_base_backbone-a1000/bev3d.md) [2](benchmarks/a1000/bevformer_base_decoder-a1000/bev3d.md) [3](benchmarks/a1000/bevformer_base_head-a1000/bev3d.md) |
+| NX-5000-D016-M | `bevformer_base` | `bevformer_base_backbone-c1200` → `bevformer_base_decoder-c1200` → `bevformer_base_head-c1200` | 62.7 MiB | [1](conversion/configs/c1200/bevformer_base_backbone-c1200/bev3d.yaml) [2](conversion/configs/c1200/bevformer_base_decoder-c1200/bev3d.yaml) [3](conversion/configs/c1200/bevformer_base_head-c1200/bev3d.yaml) | [1](benchmarks/c1200/bevformer_base_backbone-c1200/bev3d.md) [2](benchmarks/c1200/bevformer_base_decoder-c1200/bev3d.md) [3](benchmarks/c1200/bevformer_base_head-c1200/bev3d.md) |
+| NX-3000-D008-M | `bevformer_small` | `bevformer_small_backbone-a1000` → `bevformer_small_decoder-a1000` → `bevformer_small_head-a1000` | 61.9 MiB | [1](conversion/configs/a1000/bevformer_small_backbone-a1000/bev3d.yaml) [2](conversion/configs/a1000/bevformer_small_decoder-a1000/bev3d.yaml) [3](conversion/configs/a1000/bevformer_small_head-a1000/bev3d.yaml) | [1](benchmarks/a1000/bevformer_small_backbone-a1000/bev3d.md) [2](benchmarks/a1000/bevformer_small_decoder-a1000/bev3d.md) [3](benchmarks/a1000/bevformer_small_head-a1000/bev3d.md) |
+| NX-5000-D016-M | `bevformer_small` | `bevformer_small_backbone-c1200` → `bevformer_small_decoder-c1200` → `bevformer_small_head-c1200` | 60.6 MiB | [1](conversion/configs/c1200/bevformer_small_backbone-c1200/bev3d.yaml) [2](conversion/configs/c1200/bevformer_small_decoder-c1200/bev3d.yaml) [3](conversion/configs/c1200/bevformer_small_head-c1200/bev3d.yaml) | [1](benchmarks/c1200/bevformer_small_backbone-c1200/bev3d.md) [2](benchmarks/c1200/bevformer_small_decoder-c1200/bev3d.md) [3](benchmarks/c1200/bevformer_small_head-c1200/bev3d.md) |
+| NX-3000-D008-M | `bevformer_tiny` | `bevformer_tiny_backbone-a1000` → `bevformer_tiny_decoder-a1000` → `bevformer_tiny_head-a1000` | 43.4 MiB | [1](conversion/configs/a1000/bevformer_tiny_backbone-a1000/bev3d.yaml) [2](conversion/configs/a1000/bevformer_tiny_decoder-a1000/bev3d.yaml) [3](conversion/configs/a1000/bevformer_tiny_head-a1000/bev3d.yaml) | [1](benchmarks/a1000/bevformer_tiny_backbone-a1000/bev3d.md) [2](benchmarks/a1000/bevformer_tiny_decoder-a1000/bev3d.md) [3](benchmarks/a1000/bevformer_tiny_head-a1000/bev3d.md) |
+| NX-5000-D016-M | `bevformer_tiny` | `bevformer_tiny_backbone-c1200` → `bevformer_tiny_encoder_preprocess-c1200` → `bevformer_tiny_encoder_downsample-c1200` → `bevformer_tiny_decoder-c1200` → `bevformer_tiny_head-c1200` | 49.5 MiB | [1](conversion/configs/c1200/bevformer_tiny_backbone-c1200/bev3d.yaml) [2](conversion/configs/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.yaml) [3](conversion/configs/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.yaml) [4](conversion/configs/c1200/bevformer_tiny_decoder-c1200/bev3d.yaml) [5](conversion/configs/c1200/bevformer_tiny_head-c1200/bev3d.yaml) | [1](benchmarks/c1200/bevformer_tiny_backbone-c1200/bev3d.md) [2](benchmarks/c1200/bevformer_tiny_encoder_preprocess-c1200/bev3d.md) [3](benchmarks/c1200/bevformer_tiny_encoder_downsample-c1200/bev3d.md) [4](benchmarks/c1200/bevformer_tiny_decoder-c1200/bev3d.md) [5](benchmarks/c1200/bevformer_tiny_head-c1200/bev3d.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -77,7 +77,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D008-M 平台上使用 --chip a1000）
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 bevformer_base
 sh tools/run.sh bevformer_base --chip c1200
